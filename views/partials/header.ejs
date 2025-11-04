@@ -1,0 +1,170 @@
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --blue-600: #0284c7;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --slate-200: #e2e8f0;
+    --slate-50: #f8fafc;
+    --white: #ffffff;
+    --font-sans: 'Satoshi', sans-serif;
+    --font-serif: 'Instrument Serif', serif;
+  }
+
+  /* Basic Body Styles */
+  body {
+    font-family: var(--font-sans);
+    color: var(--slate-500);
+    background-color: var(--white);
+    margin: 0;
+  }
+
+  /* New Navbar Styles */
+  .navbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .nav-container {
+    max-width: 1280px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--slate-900);
+    text-decoration: none;
+  }
+  
+  .nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.5rem;
+  }
+
+  .nav-link {
+    text-decoration: none;
+    color: var(--slate-500);
+    font-weight: 500;
+    font-size: 1rem;
+    transition: color 0.2s ease-in-out;
+  }
+
+  .nav-link:hover {
+    color: var(--blue-600);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 1.5rem;
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--slate-200);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+  }
+  .btn-primary {
+    background-color: var(--blue-600);
+    color: var(--white);
+  }
+  .btn-primary:hover {
+    background-color: #0369a1;
+  }
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--slate-700);
+    border-color: var(--slate-200);
+  }
+  .btn-secondary:hover {
+    background-color: var(--slate-50);
+    border-color: var(--slate-700);
+  }
+
+ 
+  .navbar-toggler {
+    display: none; 
+    border: none;
+    background: transparent;
+  }
+
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none; 
+    }
+  }
+
+</style>
+
+
+<nav class="navbar animate__animated animate__fadeInDown">
+  <div class="nav-container">
+    <!-- Logo -->
+    <a class="logo" href="/">Library</a>
+
+    <!-- Menu Items -->
+    <div class="nav-menu">
+      <!-- Main Navigation Links -->
+      <ul class="nav-links">
+        <li><a class="nav-link" href="/">Home</a></li>
+        <li><a class="nav-link" href="/books">Books</a></li>
+        <!-- Show Dashboard link only if logged in -->
+        <% if (user) { %>
+          <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <% } %>
+      </ul>
+
+      <!-- User Actions (Login/Logout/Signup) -->
+      <div class="nav-actions">
+        <% if (user) { %>
+          <!-- If user is logged in -->
+          <a href="/logout" class="btn btn-secondary">Logout</a>
+        <% } else { %>
+          <!-- If user is not logged in -->
+          <a href="/login" class="btn btn-secondary">Login</a>
+          <a href="/signup" class="btn btn-primary">Sign Up</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+

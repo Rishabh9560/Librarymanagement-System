@@ -1,0 +1,53 @@
+<div class="container mt-5">
+  <h2>Add New Book</h2>
+  <hr>
+  <form action="/books/add" method="POST" enctype="multipart/form-data">
+    
+    <div class="mb-3">
+      <label for="title" class="form-label">Book Title</label>
+      <input type="text" name="title" id="title" class="form-control" placeholder="Enter book title" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="author" class="form-label">Author</label>
+      <input type="text" name="author" id="author" class="form-control" placeholder="Enter author name" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <input type="text" name="category" id="category" class="form-control" placeholder="Enter category" required>
+    </div>
+
+    <!-- NEW: Description Field -->
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea 
+        name="description" 
+        id="description" 
+        class="form-control" 
+        rows="4" 
+        placeholder="Enter book description (optional)"
+      ></textarea>
+      <small class="form-text text-muted">Provide a brief description of the book</small>
+    </div>
+
+    <div class="mb-3">
+      <label for="coverImage" class="form-label">Book Cover</label>
+      <input type="file" name="coverImage" id="coverImage" class="form-control" accept="image/*">
+      <small class="form-text text-muted">Upload an image (Max 5MB)</small>
+    </div>
+
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" required>
+    </div>
+
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" name="available" id="available" checked>
+      <label class="form-check-label" for="available">Available</label>
+    </div>
+
+    <button type="submit" class="btn btn-success">Add Book</button>
+    <a href="/books" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>

@@ -1,0 +1,430 @@
+<% title="Home | Library" %>
+
+  <style>
+   
+    :root {
+      --primary-blue: #3d77f4;
+      --font-sans: 'Poppins', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      
+    }
+
+    /* --- Styles for Hero Section with Background Image --- */
+    .hero {
+      position: relative;
+  
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem;
+      min-height: 70vh;
+      color: #ffffff;
+
+      
+      background: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=1740&q=80') no-repeat center center/cover;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(1, 1, 1, 0.55);
+      /* 55% black overlay */
+      z-index: 1;
+  
+    }
+
+    /* Container for hero content to ensure it's above the overlay */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      
+      max-width: 800px;
+    }
+
+    
+    .hero-title {
+      font-family: var(--font-serif, sans-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sans, sans-serif);
+      font-size: 1.25rem;
+      max-width: 650px;
+      margin: 0 auto 2.5rem auto;
+      opacity: 0.5;
+    }
+
+    .hero-title .highlight {
+      color: #a7c5eb;
+     
+    }
+
+    .hero .btn-primary {
+      background-color: var(--primary-blue);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .hero .btn-primary:hover {
+      background-color: #3164e0;
+      transform: translateY(-3px);
+    }
+
+    :root {
+      --blue-600: #0284c7;
+      --green-500: #22c55e;
+      
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+  
+      --slate-500: #64748b;
+      
+      --slate-200: #e2e8f0;
+      
+      --slate-50: #f8fafc;
+      
+      --white: #ffffff;
+      --font-sans: 'Satoshi', sans-serif;
+      --font-serif: 'Instrument Serif', serif;
+      --shadow-smooth: 0 4px 6px -1px rgba(0, 0, 0, .07), 0 2px 4px -2px rgba(0, 0, 0, .07);
+      --shadow-lifted: 0 10px 15px -3px rgba(0, 0, 0, .07), 0 4px 6px -4px rgba(0, 0, 0, .07);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--slate-500);
+      background-color: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      text-decoration: none;
+    }
+
+    .nav-actions .btn {
+      margin-left: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      transition: all 0.2s ease-in-out;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--blue-600);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background-color: #0369a1;
+      /* Darker blue */
+    }
+
+    .btn-secondary {
+      background-color: var(--slate-50);
+      color: var(--slate-700);
+      border-color: var(--slate-200);
+    }
+
+    .btn-secondary:hover {
+      background-color: #f1f5f9;
+      
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: var(--slate-50);
+      text-align: center;
+      padding: 6rem 2rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: white;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .highlight {
+      color: (#1E90FF);
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      max-width: 650px;
+      margin: 0 auto 2.5rem auto;
+      color: var(--slate-500);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 6rem 2rem;
+      max-width: 1280px;
+      margin: auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--blue-600);
+      background-color: #e0f2fe;
+      /* Light blue */
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      color: var(--slate-700);
+      line-height: 1.2;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.2s ease-in-out;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lifted);
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+    }
+
+    .icon-browse {
+      background-color: #38bdf8;
+    }
+
+    /* Sky */
+    .icon-manage {
+      background-color: #34d399;
+    }
+
+    /* Emerald */
+    .icon-track {
+      background-color: #fbbf24;
+    }
+
+    /* Amber */
+    .icon-search {
+      background-color: plum;
+    }
+    .icon-digital{
+      background-color: bisque;
+    }
+    .icon-sync{
+      background-color: lightcoral;
+    }
+
+    .feature-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-description {
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    .footer {
+      background-color: var(--slate-900);
+      color: var(--slate-200);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+
+
+  </style>
+
+
+
+  
+  <div class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title animate__animated animate__fadeInUp">
+        Discover Your Next <span class="highlight">Great Read</span>
+      </h1>
+      <p style="color: #fff;" class="hero-subtitle animate__animated animate__fadeInUp animate__delay-1s">
+        
+  A modern digital library for curious minds. Effortlessly browse, borrow, and manage your literary adventures
+  from anywhere.
+</p>
+      <div class="animate__animated animate__fadeInUp animate__delay-2s">
+        <a href="/signup" class="btn btn-primary">Get Started for Free</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="features">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">Core Features</span>
+      <h2 class="section-title">Designed for the Modern Reader</h2>
+    </div>
+
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon icon-browse">
+          <i class="fas fa-book-open fa-lg"></i>
+        </div>
+        <h3 class="feature-title">Browse with Ease</h3>
+        <p class="feature-description">
+          Explore a vast and growing collection with intuitive filters and curated lists that help you find the perfect
+          book.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon icon-manage">
+          <i class="fas fa-tasks fa-lg"></i>
+        </div>
+        <h3 class="feature-title">Manage Your Bookshelf</h3>
+        <p class="feature-description">
+          Borrow, return, and create reading lists with a single click. Our system keeps your digital bookshelf
+          organized.
+        </p>
+      </div>
+      <!-- Feature 3 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon icon-track"> <i class="fas fa-chart-pie fa-lg"></i> </div>
+        <h3 class="feature-title">Track Your Progress</h3>
+        <p class="feature-description"> Stay motivated by tracking your reading history, setting goals, and viewing
+          personalized insights about your habits. </p>
+      </div>
+
+      <!-- Feature 4 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+        <div class="feature-icon icon-search">
+          <i class="fas fa-search fa-lg"></i>
+        </div>
+        <h3 class="feature-title">Smart Search System</h3>
+        <p class="feature-description">
+          Find any book instantly using advanced filters by author, genre, publication year, or availability status.
+        </p>
+      </div>
+
+      <!-- Feature 5 -->
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="700">
+        <div class="feature-icon icon-digital">
+          <i class="fas fa-tablet-alt fa-lg"></i>
+        </div>
+        <h3 class="feature-title">Access Digital Content</h3>
+        <p class="feature-description">
+          Read e-books and access digital resources anytime, anywhere on your favorite devices.
+        </p>
+      </div>
+
+
+      <!-- Feature 6 -->
+     <div class="feature-card" data-aos="fade-up" data-aos-delay="900">
+  <div class="feature-icon icon-sync">
+    <i class="fas fa-sync-alt fa-lg"></i>
+  </div>
+  <h3 class="feature-title">Multi-Device Sync</h3>
+  <p class="feature-description">
+    Access your library account seamlessly across desktop, tablet, and mobile devices.
+  </p>
+</div>
+      
+
+    </div>
+  </div>
+
+
+
+  <!-- JavaScript Libraries -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 600,
+      once: true,
+      offset: 50,
+    });
+    
+  </script>

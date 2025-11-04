@@ -1,0 +1,738 @@
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .header-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .back-btn {
+    background: #667eea;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .back-btn:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+  }
+
+  .page-title {
+    font-size: 28px;
+    color: #2c3e50;
+    font-weight: 700;
+  }
+
+  .user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .user-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+  }
+
+  .user-details h3 {
+    font-size: 16px;
+    color: #2c3e50;
+    margin-bottom: 2px;
+  }
+
+  .user-details p {
+    font-size: 13px;
+    color: #7f8c8d;
+    text-transform: capitalize;
+  }
+
+  .content-wrapper {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+
+  .alert {
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .alert-success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+  }
+
+  .alert-error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+  }
+
+  .suggestion-form-container {
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+  }
+
+  .form-title {
+    font-size: 22px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-size: 14px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  .form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .submit-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 14px 35px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  }
+
+  .filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #e1e8ed;
+    padding-bottom: 15px;
+  }
+
+  .filter-tab {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: #7f8c8d;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    font-size: 14px;
+  }
+
+  .filter-tab.active {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  }
+
+  .section-title {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+
+  .suggestion-card {
+    background: #f8f9fa;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s;
+  }
+
+  .suggestion-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: translateX(5px);
+  }
+
+  .suggestion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .suggestion-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2c3e50;
+    margin-bottom: 8px;
+  }
+
+  .suggestion-status {
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .status-pending {
+    background: #fff3cd;
+    color: #856404;
+  }
+
+  .status-approved {
+    background: #d4edda;
+    color: #155724;
+  }
+
+  .status-rejected {
+    background: #f8d7da;
+    color: #721c24;
+  }
+
+  .suggestion-meta {
+    color: #7f8c8d;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .suggestion-meta span {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .suggestion-description {
+    color: #34495e;
+    line-height: 1.7;
+    margin-top: 12px;
+  }
+
+  .suggestion-description strong {
+    color: #2c3e50;
+  }
+
+  .admin-response {
+    margin-top: 15px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border-left: 3px solid #667eea;
+  }
+
+  .suggestion-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .action-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s;
+  }
+
+  .approve-btn {
+    background: #27ae60;
+    color: white;
+  }
+
+  .approve-btn:hover {
+    background: #229954;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+  }
+
+  .reject-btn {
+    background: #e74c3c;
+    color: white;
+  }
+
+  .reject-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+  }
+
+  .no-data {
+    text-align: center;
+    padding: 60px 20px;
+    color: #7f8c8d;
+  }
+
+  .no-data-icon {
+    font-size: 64px;
+    margin-bottom: 15px;
+  }
+
+  .no-data p {
+    font-size: 16px;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+  }
+
+  .modal.active {
+    display: flex;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .modal-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #2c3e50;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+
+  .modal textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+  }
+
+  .modal textarea:focus {
+    outline: none;
+    border-color: #667eea;
+  }
+
+  @media (max-width: 768px) {
+    .header-section {
+      padding: 15px 20px;
+    }
+
+    .page-title {
+      font-size: 22px;
+    }
+
+    .content-wrapper {
+      padding: 20px;
+    }
+
+    .suggestion-form-container {
+      padding: 20px;
+    }
+
+    .filter-tabs {
+      gap: 5px;
+    }
+
+    .filter-tab {
+      padding: 8px 15px;
+      font-size: 13px;
+    }
+
+    .suggestion-card {
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- Header Section with Back Button -->
+    <div class="header-section">
+      <div class="header-left">
+
+        <h1 class="page-title">
+          <%= user.role==='admin' ? 'Book Suggestions' : 'Suggest a Book' %>
+        </h1>
+        <a href="/dashboard" class="back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back to Dashboard
+        </a>
+      </div>
+      <div class="user-info">
+        <div class="user-avatar">
+          <%= user.name ? user.name.charAt(0).toUpperCase() : 'U' %>
+        </div>
+        <div class="user-details">
+          <h3>
+            <%= user.name || 'User' %>
+          </h3>
+          <p>
+            <%= user.role %>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">
+      <% if (typeof message !=='undefined' ) { %>
+        <div class="alert alert-<%= messageType %>">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <% if (messageType==='success' ) { %>
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              <% } else { %>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                <% } %>
+          </svg>
+          <%= message %>
+        </div>
+        <% } %>
+
+          <!-- USER VIEW: Suggestion Form -->
+          <% if (user.role !=='admin' ) { %>
+            <div class="suggestion-form-container">
+              <h2 class="form-title">📚 Request a New Book</h2>
+              <form action="/suggestions/submit" method="POST">
+                <div class="form-group">
+                  <label for="book_name">Book Title *</label>
+                  <input type="text" id="book_name" name="book_name" required placeholder="Enter book title">
+                </div>
+
+                <div class="form-group">
+                  <label for="author">Author</label>
+                  <input type="text" id="author" name="author" placeholder="Enter author name">
+                </div>
+
+                <div class="form-group">
+                  <label for="category">Category *</label>
+                  <select id="category" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="Fiction">Fiction</option>
+                    <option value="Non-Fiction">Non-Fiction</option>
+                    <option value="Science">Science</option>
+                    <option value="Technology">Technology</option>
+                    <option value="History">History</option>
+                    <option value="Biography">Biography</option>
+                    <option value="Self-Help">Self-Help</option>
+                    <option value="Business">Business</option>
+                    <option value="Philosophy">Philosophy</option>
+                    <option value="Children">Children</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="description">Book Description</label>
+                  <textarea id="description" name="description" placeholder="Brief description of the book"></textarea>
+                </div>
+
+                <div class="form-group">
+                  <label for="reason">Why should we add this book? *</label>
+                  <textarea id="reason" name="reason" required
+                    placeholder="Tell us why this book would be a valuable addition to our library"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Suggestion</button>
+              </form>
+            </div>
+            <% } %>
+
+              <!-- ADMIN VIEW: Filter Tabs -->
+              <% if (user.role==='admin' ) { %>
+                <div class="filter-tabs">
+                  <button class="filter-tab active" data-status="all">
+                    All (<%= suggestions.length %>)
+                  </button>
+                  <button class="filter-tab" data-status="pending">
+                    Pending (<%= suggestions.filter(s=> s.status === 'pending').length %>)
+                  </button>
+                  <button class="filter-tab" data-status="approved">
+                    Approved (<%= suggestions.filter(s=> s.status === 'approved').length %>)
+                  </button>
+                  <button class="filter-tab" data-status="rejected">
+                    Rejected (<%= suggestions.filter(s=> s.status === 'rejected').length %>)
+                  </button>
+                </div>
+                <% } %>
+
+                  <!-- Suggestions List -->
+                  <h2 class="section-title">
+                    <%= user.role==='admin' ? '📋 All Suggestions' : '📝 Your Suggestions' %>
+                  </h2>
+
+                  <% if (suggestions && suggestions.length> 0) { %>
+                    <% suggestions.forEach(suggestion=> { %>
+                      <div class="suggestion-card" data-status="<%= suggestion.status %>">
+                        <div class="suggestion-header">
+                          <div style="flex: 1;">
+                            <div class="suggestion-title">
+                              <%= suggestion.bookName %>
+                            </div>
+                            <div class="suggestion-meta">
+                              <% if (user.role==='admin' && suggestion.user_name) { %>
+                                <span>👤 <%= suggestion.user_name %></span> •
+                                <% } %>
+                                  <% if (suggestion.author) { %>
+                                    <span>✍️ <%= suggestion.author %></span> •
+                                    <% } %>
+                                      <span>📂 <%= suggestion.category %></span> •
+                                      <span>📅 <%= new Date(suggestion.createdAt).toLocaleDateString('en-US', {
+                                          month: 'short' , day: 'numeric' , year: 'numeric' }) %></span>
+                            </div>
+                          </div>
+
+                          <!-- Admin Actions or Status Badge -->
+                          <% if (user.role==='admin' ) { %>
+                            <div class="suggestion-actions">
+                              <% if (suggestion.status==='pending' ) { %>
+                                <button class="action-btn approve-btn"
+                                  onclick="updateStatus('<%= suggestion.id %>', 'approved')">
+                                  ✓ Approve
+                                </button>
+                                <button class="action-btn reject-btn"
+                                  onclick="updateStatus('<%= suggestion.id %>', 'rejected')">
+                                  ✕ Reject
+                                </button>
+                                <% } else { %>
+                                  <span class="suggestion-status status-<%= suggestion.status %>">
+                                    <%= suggestion.status %>
+                                  </span>
+                                  <% } %>
+                            </div>
+                            <% } else { %>
+                              <span class="suggestion-status status-<%= suggestion.status %>">
+                                <%= suggestion.status %>
+                              </span>
+                              <% } %>
+                        </div>
+
+                        <% if (suggestion.description) { %>
+                          <div class="suggestion-description">
+                            <strong>Description:</strong>
+                            <%= suggestion.description %>
+                          </div>
+                          <% } %>
+
+                            <div class="suggestion-description">
+                              <strong>Reason:</strong>
+                              <%= suggestion.reason %>
+                            </div>
+
+                            <% if (suggestion.adminNotes) { %>
+                              <div class="admin-response">
+                                <strong>💬 Admin <% if (user.role==='admin' ) { %>Notes<% } else { %>Response<% } %>
+                                        :</strong><br>
+                                <%= suggestion.adminNotes %>
+                              </div>
+                              <% } %>
+                      </div>
+                      <% }); %>
+                        <% } else { %>
+                          <div class="no-data">
+                            <div class="no-data-icon">💡</div>
+                            <p>
+                              <%= user.role==='admin' ? 'No suggestions submitted yet'
+                                : "You haven't submitted any suggestions yet" %>
+                            </p>
+                          </div>
+                          <% } %>
+    </div>
+  </div>
+
+  <!-- Admin Modal for adding notes -->
+  <% if (user.role==='admin' ) { %>
+    <div id="notesModal" class="modal">
+      <div class="modal-content">
+        <h3 class="modal-title">Add Admin Notes</h3>
+        <textarea id="adminNotes" placeholder="Enter notes (optional)"></textarea>
+        <div class="modal-actions">
+          <button class="action-btn" style="background: #95a5a6;" onclick="closeModal()">Cancel</button>
+          <button class="action-btn approve-btn" onclick="submitUpdate()">Confirm</button>
+        </div>
+      </div>
+    </div>
+    <% } %>
+
+      <script>
+
+  <% if (user.role === 'admin') { %>
+          // Filter tabs functionality (unchanged)
+          document.querySelectorAll('.filter-tab').forEach(tab => {
+            tab.addEventListener('click', function () {
+              document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+              this.classList.add('active');
+
+              const status = this.dataset.status;
+              document.querySelectorAll('.suggestion-card').forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                  card.style.display = 'block';
+                } else {
+                  card.style.display = 'none';
+                }
+              });
+            });
+          });
+
+          let currentSuggestionId;
+          let currentStatus;
+
+          function updateStatus(id, status) {
+            currentSuggestionId = id;
+            currentStatus = status;
+            document.getElementById('notesModal').classList.add('active');
+          }
+
+          function closeModal() {
+            document.getElementById('notesModal').classList.remove('active');
+            document.getElementById('adminNotes').value = '';
+          }
+
+          function submitUpdate() {
+            const notes = document.getElementById('adminNotes').value;
+
+            fetch('/suggestions/update', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({
+                id: currentSuggestionId,
+                status: currentStatus,
+                admin_notes: notes
+              })
+            })
+              .then(response => {
+                if (!response.ok) {
+                  return response.json().then(errData => {
+                    throw new Error(errData.error || `HTTP ${response.status}`);
+                  });
+                }
+                return response.json();
+              })
+              .then(data => {
+                if (data.success) {
+                  alert('Suggestion updated successfully!');
+                  location.reload();  // Refresh to update the list and filters
+                } else {
+                  alert(`Error updating suggestion: ${data.error}`);
+                }
+              })
+              .catch(error => {
+                console.error('Fetch error:', error);
+                alert(`localhost:${window.location.port} says Error updating suggestion: ${error.message}`);
+              })
+              .finally(() => {
+                closeModal();  // Always close the modal
+              });
+          }
+  <% } %>
+      </script>

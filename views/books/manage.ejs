@@ -1,0 +1,250 @@
+
+ <style>
+   
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    h2 {
+      font-size: 2rem;
+      color: #1f2937;
+      font-weight: 600;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: white;
+      color: #4a5568;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid #e5e7eb;
+      transition: all 0.3s ease;
+    }
+
+    .back-button:hover {
+      background: #f9fafb;
+      transform: translateX(-4px);
+    }
+
+    .table-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: #2c3e50;
+      color: white;
+    }
+
+    th {
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 16px;
+      border-bottom: 1px solid #e5e7eb;
+      color: #4a5568;
+    }
+
+    tbody tr:hover {
+      background: #f9fafb;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .status-available {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .status-unavailable {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .quantity-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quantity-text {
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .manage-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-toggle {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .btn-toggle:hover {
+      background: #fde68a;
+      transform: translateY(-2px);
+    }
+
+    .btn-toggle.unavailable {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .btn-toggle.unavailable:hover {
+      background: #a7f3d0;
+    }
+
+    .btn-edit {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .btn-edit:hover {
+      background: #bfdbfe;
+      transform: translateY(-2px);
+    }
+
+    .btn-delete {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .btn-delete:hover {
+      background: #fecaca;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .table-container {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 800px;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+<div class="container">
+    <div class="page-header">
+      <h2>⚙️ Manage Books</h2>
+      <a href="/dashboard" class="back-button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Dashboard
+      </a>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% books.forEach(book => { 
+            const quantity = book.quantity || 0;
+            const borrowed = book.borrowedCount || 0;
+            const availableCopies = quantity - borrowed;
+            const isAvailable = availableCopies > 0;
+          %>
+            <tr>
+              <td><strong><%= book.title %></strong></td>
+              <td><%= book.author %></td>
+              <td><%= book.category %></td>
+              <td>
+                <div class="quantity-info">
+                  <span><strong><%= availableCopies %></strong> / <%= quantity %></span>
+                  <span class="quantity-text"><%= borrowed %> borrowed</span>
+                </div>
+              </td>
+              <td>
+                <span class="status-badge <%= isAvailable ? 'status-available' : 'status-unavailable' %>">
+                  <%= isAvailable ? 'Available' : 'All Borrowed' %>
+                </span>
+              </td>
+              <td>
+                <div class="actions">
+                  <form action="/books/toggle/<%= book._id %>" method="POST" style="display:inline;">
+                    <button type="submit" class="manage-btn btn-toggle <%= !book.available ? 'unavailable' : '' %>">
+                      <%= book.available ? 'Mark Unavailable' : 'Mark Available' %>
+                    </button>
+                  </form>
+
+                  <a href="/books/<%= book._id %>/edit" class="manage-btn btn-edit">Edit</a>
+
+                  <form action="/books/<%= book._id %>/delete" method="POST" style="display:inline;">
+                    <button type="submit" class="manage-btn btn-delete" onclick="return confirm('Are you sure you want to delete this book?')">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>

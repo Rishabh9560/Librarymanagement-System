@@ -1,0 +1,76 @@
+<div class="container mt-5">
+  <h2>Edit Book</h2>
+  <hr>
+  <form action="/books/<%= book._id %>/edit" method="POST" enctype="multipart/form-data">
+    <div class="mb-3">
+      <label for="title" class="form-label">Book Title</label>
+      <input type="text" name="title" id="title" class="form-control" 
+             value="<%= book.title %>" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="author" class="form-label">Author</label>
+      <input type="text" name="author" id="author" class="form-control" 
+             value="<%= book.author %>" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="category" class="form-label">Category</label>
+      <input type="text" name="category" id="category" class="form-control" 
+             value="<%= book.category %>" required>
+    </div>
+
+    <div class="mb-3">
+      <label for="description" class="form-label">Description</label>
+      <textarea 
+        name="description" 
+        id="description" 
+        class="form-control" 
+        rows="4" 
+        placeholder="Enter book description (optional)"
+      ><%= book.description || '' %></textarea>
+      <small class="form-text text-muted">Provide a brief description of the book</small>
+    </div>
+
+
+    <% if (book.coverImage) { %>
+      <div class="mb-3">
+        <label class="form-label">Current Cover Image</label>
+        <div class="mb-2">
+          <img src="<%= book.coverImage %>" alt="<%= book.title %>" 
+               style="max-width: 160px; max-height: 160px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        </div>
+      </div>
+    <% } %>
+
+    <!-- NEW: Upload New Cover Image -->
+    <div class="mb-3">
+      <label for="coverImage" class="form-label">
+        <%= book.coverImage ? 'Change Cover Image' : 'Upload Cover Image' %>
+      </label>
+      <input type="file" name="coverImage" id="coverImage" class="form-control" accept="image/*">
+      <small class="form-text text-muted">
+        <%= book.coverImage ? 'Leave empty to keep current image' : 'Upload an image (Max 5MB)' %>
+      </small>
+    </div>
+
+    <!-- NEW: Quantity Field -->
+    <div class="mb-3">
+      <label for="quantity" class="form-label">Quantity</label>
+      <input type="number" name="quantity" id="quantity" class="form-control" 
+             value="<%= book.quantity || 1 %>" min="0" required>
+    </div>
+
+    <!-- NEW: Available Checkbox -->
+    <div class="mb-3 form-check">
+      <input type="checkbox" class="form-check-input" name="available" id="available" 
+             <%= book.available ? 'checked' : '' %>>
+      <label class="form-check-label" for="available">Available</label>
+    </div>
+
+    <button type="submit" class="btn mb-2 btn-primary">Update Book</button>
+    <a href="/books" class="btn mb-2 btn-secondary">Cancel</a>
+  </form>
+</div>
+
+

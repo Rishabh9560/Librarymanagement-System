@@ -1,0 +1,27 @@
+<style>
+  :root {
+    --slate-900: #0f172a;
+    --slate-400: #94a3b8;
+    --font-sans: 'Satoshi', sans-serif;
+  }
+
+  .site-footer {
+
+    background-color: var(--slate-900);
+    color: var(--slate-400);
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    position: relative;
+  }
+
+  .site-footer p {
+    margin: 0;
+  }
+</style>
+
+<!-- Your Restyled Footer -->
+<footer class="site-footer">
+  <p>© <%= new Date().getFullYear() %> Library Management System | Made with ❤️ using Node.js + EJS</p>
+</footer>

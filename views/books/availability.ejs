@@ -1,0 +1,24 @@
+
+
+<div class="container mt-5">
+  <h2>✅ Book Availability</h2>
+  <table class="table table-striped mt-3">
+    <thead class="table-dark">
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Available</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% books.forEach(book => { %>
+        <tr>
+          <td><%= book.title %></td>
+          <td><%= book.author %></td>
+          <td><%= book.available ? "Yes" : "No" %></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+

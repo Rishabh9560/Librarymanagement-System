@@ -1,0 +1,54 @@
+<div class="container mt-4">
+  <h2>My Borrowed Books</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Category</th>
+        <th>Issue Date</th>
+        <th>Return Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (issues.length> 0) { %>
+        <% issues.forEach(issue=> { %>
+          <tr>
+            <td>
+              <%= issue.book.title %>
+            </td>
+            <td>
+              <%= issue.book.author %>
+            </td>
+            <td>
+              <%= issue.book.category %>
+            </td>
+            <td>
+              <%= issue.issueDate.toDateString() %>
+            </td>
+            <td>
+              <%= issue.returnDate ? issue.returnDate.toDateString() : "Not returned" %>
+            </td>
+            <td>
+              <% if (!issue.returnDate) { %>
+                <% if (issue.returnRequested) { %>
+                  🔄 Return Requested
+                  <% } else { %>
+                    <a href="/issue/<%= issue._id %>/request-return" class="btn btn-warning btn-sm">Request Return</a>
+                    <% } %>
+                      <% } else { %>
+                        ✅ Returned
+                        <% } %>
+            </td>
+
+          </tr>
+          <% }) %>
+            <% } else { %>
+              <tr>
+                <td colspan="6">You have not borrowed any books.</td>
+              </tr>
+              <% } %>
+    </tbody>
+  </table>
+</div>
